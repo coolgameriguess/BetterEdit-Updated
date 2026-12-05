@@ -7,8 +7,8 @@ class $modify(EditorOptionsLayer) {
     void onButtonRows(CCObject* sender) {
         if (0) EditorOptionsLayer::onButtonRows(sender);
         
-        m_buttonRows = std::clamp(m_buttonRows + (sender->getTag() ? 1 : -1), 2, 24);
-        m_buttonRowsLabel->setString(std::to_string(m_buttonRows).c_str());
+        GameManager::get()->setIntGameVariable("0050") = std::clamp(GameManager::get()->getIntGameVariable("0050") + (sender->getTag() ? 1 : -1), 2, 24);
+        m_buttonRowsLabel->setString(std::to_string(GameManager::get()->getIntGameVariable("0050")).c_str());
     }
     $override
     void onButtonsPerRow(CCObject* sender) {
