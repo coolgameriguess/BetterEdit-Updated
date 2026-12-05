@@ -110,7 +110,7 @@ namespace qjs::detail {
     static_assert(IsValidJsTypeToCpp<ScriptInput>);
 }
 
-std::shared_ptr<JsScript> JsScript::create(std::filesystem::path const& path) {
+std::shared_ptr<JsScript> JsScript::create(asp::fs::Path const& path) {
     auto ret = std::make_shared<JsScript>();
     ret->m_path = path;
 
@@ -210,7 +210,7 @@ std::shared_ptr<JsScript> JsScript::create(std::filesystem::path const& path) {
     return ret;
 }
 
-std::filesystem::path JsScript::getPath() const {
+asp::fs::Path JsScript::getPath() const {
     return m_path;
 }
 std::string JsScript::getTitle() const {
