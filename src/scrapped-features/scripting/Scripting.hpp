@@ -23,7 +23,7 @@ public:
     };
 
 private:
-    std::filesystem::path m_path;
+    asp::fs::Path m_path;
     std::string m_data;
     std::string m_title;
     std::string m_author;
@@ -44,9 +44,9 @@ private:
     }
 
 public:
-    static std::shared_ptr<JsScript> create(std::filesystem::path const& path);
+    static std::shared_ptr<JsScript> create(asp::fs::Path const& path);
 
-    std::filesystem::path getPath() const;
+    asp::fs::Path getPath() const;
     std::string getTitle() const;
     std::string getAuthor() const;
     VersionInfo getVersion() const;
