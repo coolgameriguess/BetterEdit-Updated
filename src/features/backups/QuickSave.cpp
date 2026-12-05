@@ -11,13 +11,13 @@
 
 using namespace geode::prelude;
 
-static std::filesystem::path getQuickSaveDir() {
+static asp::fs::Path getQuickSaveDir() {
     return Mod::get()->getSaveDir() / "quicksave";
 }
 
 // Autosave is stored separately, as if you press Exit without saving in the 
 // editor then that should discard autosaves too, but not quicksaves
-static std::filesystem::path getAutoSaveDir() {
+static asp::fs::Path getAutoSaveDir() {
     return Mod::get()->getSaveDir() / "autosave";
 }
 
@@ -40,9 +40,16 @@ class $modify(GManager) {
         GManager::save();
         // If we have succesfully saved local levels, we can delete the temp quick save directory
         if (isLLM) {
-            std::error_code ec;
-            std::filesystem::remove_all(getQuickSaveDir(), ec);
-            std::filesystem::remove_all(getAutoSaveDir(), ec);
+			auto ec = asp::fs::removeDirAll(getQuickSaveDir());
+			if (!ec) {
+			    log::warn("failed to delete: {}", result.unwrapErr());
+			    return;
+			}			
+			auto ec = asp::fs::removeDirAll(getAutoSaveDir());
+			if (!ec) {
+			    log::warn("failed to delete: {}", result.unwrapErr());
+			    return;
+			}
         }
 	}
 };
@@ -79,11 +86,11 @@ class $modify(EditorPauseLayer) {
         // Discard autosaves on exit without save
         if (fl->getTag() == 1 && btn2) {
             log::warn("Discarding autosaved changes");
-            std::error_code ec;
-            std::filesystem::remove_all(
-                getAutoSaveDir() / fmt::format("{}.gmd", EditorIDs::getID(m_editorLayer->m_level)),
-                ec
-            );
+			auto ec = asp::fs::removeDirAll(getAutoSaveDir() / fmt::format("{}.gmd", EditorIDs::getID(m_editorLayer->m_level)));
+			if (!ec) {
+			    log::warn("failed to delete: {}", result.unwrapErr());
+			    return;
+			}
         }
         EditorPauseLayer::FLAlert_Clicked(fl, btn2);
     }
@@ -127,7 +134,7 @@ class $modify(MenuLayer) {
         return true;
     }
 
-    static void restoreCrashData(std::filesystem::path const& path) {
+    static void restoreCrashData(asp::fs::Path const& path) {
         for (auto file : file::readDirectory(path).unwrapOrDefault()) {
             auto data = gmd::importGmdAsLevel(file);
             if (!data) continue;
