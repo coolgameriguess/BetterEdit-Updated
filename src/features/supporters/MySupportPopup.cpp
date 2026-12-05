@@ -80,7 +80,7 @@ protected:
                 "You can see this code again later!",
                 "bigFont.fnt"
             );
-            useInfo2Label->setAlignment(CCTextAlignment::kCCTextAlignmentCenter);
+            useInfo2Label->setAlignment(geode::Label::Alignment::Center);
             useInfo2Label->setColor({ 55, 255, 255 });
             useInfo2Label->setScale(.35f);
             m_mainLayer->addChildAtPosition(useInfo2Label, Anchor::Center, ccp(0, -40));
@@ -92,7 +92,7 @@ protected:
             );
             useInfo3Label->setColor({ 205, 205, 205 });
             useInfo3Label->setOpacity(205);
-            useInfo3Label->setAlignment(CCTextAlignment::kCCTextAlignmentCenter);
+            useInfo3Label->setAlignment(geode::Label::Alignment::Center);
             useInfo3Label->setScale(.25f);
             m_mainLayer->addChildAtPosition(useInfo3Label, Anchor::Bottom, ccp(0, 20));
         }

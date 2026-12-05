@@ -231,7 +231,7 @@ void RunScriptPopup::updateLogs() {
 
         auto label = SimpleTextArea::create(log.message, "chatFont.fnt", .5f);
         label->setWidth(bg->getContentWidth() - 10);
-        label->setAlignment(kCCTextAlignmentLeft);
+        label->setAlignment(geode::Label::Alignment::Left);
         label->setAnchorPoint({ 0, .5f });
         bg->setContentHeight(label->getContentHeight() + 10);
         bg->addChildAtPosition(label, Anchor::Left, ccp(5, 0));
