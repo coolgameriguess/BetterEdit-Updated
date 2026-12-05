@@ -35,7 +35,7 @@ static CCSprite* createSpriteForTrigger(EffectGameObject* trigger, int group) {
         text = text.size() ? "T+C" : "C";
     }
     
-    auto label = CCLabelBMFont::create(text.c_str(), "bigFont.fnt");
+    auto label = geode::Label::create(text.c_str(), "bigFont.fnt");
     label->setScale(.5f);
     spr->addChildAtPosition(label, Anchor::Center, -ccp(0, 5));
 
@@ -55,7 +55,7 @@ bool ObjectsListPopup::init(std::string const& title, GroupSummaryPopup* popup, 
         auto bg = CCScale9Sprite::createWithSpriteFrameName("square-box.png"_spr);
         bg->setContentSize(ccp(240, 170));
         if (objs->count() > 1000) {
-            auto label = CCLabelBMFont::create("Unable to Render\nObject Preview", "bigFont.fnt");
+            auto label = geode::Label::create("Unable to Render\nObject Preview", "bigFont.fnt");
             label->setScale(.5f);
             bg->addChildAtPosition(label, Anchor::Center);
         }
@@ -245,11 +245,11 @@ bool GroupSummaryPopup::init(EditorUI* ui) {
     });
     m_mainLayer->addChildAtPosition(m_search, Anchor::Bottom, ccp(0, 20));
 
-    m_pageLabel = CCLabelBMFont::create("", "goldFont.fnt");
+    m_pageLabel = geode::Label::create("", "goldFont.fnt");
     m_pageLabel->setScale(.5f);
     m_mainLayer->addChildAtPosition(m_pageLabel, Anchor::TopRight, ccp(-15, -7), ccp(1, 1));
 
-    m_matchesLabel = CCLabelBMFont::create("", "bigFont.fnt");
+    m_matchesLabel = geode::Label::create("", "bigFont.fnt");
     m_matchesLabel->setScale(.25f);
     m_mainLayer->addChildAtPosition(m_matchesLabel, Anchor::TopRight, ccp(-15, -22), ccp(1, 1));
 
@@ -310,7 +310,7 @@ void GroupSummaryPopup::loadPage(size_t page) {
     }
 
     if (m_pages.pages.empty()) {
-        auto emptyLabel = CCLabelBMFont::create("No Groups Found :(", "bigFont.fnt");
+        auto emptyLabel = geode::Label::create("No Groups Found :(", "bigFont.fnt");
         emptyLabel->setOpacity(155);
         emptyLabel->setColor(ccc3(155, 155, 155));
         emptyLabel->setLayoutOptions(AxisLayoutOptions::create()->setScaleLimits(.1f, .5f));
@@ -390,7 +390,7 @@ void GroupSummaryPopup::loadPage(size_t page) {
             );
         }
 
-        auto groupNum = CCLabelBMFont::create(fmt::format("{}", group.groupID).c_str(), "goldFont.fnt");
+        auto groupNum = geode::Label::create(fmt::format("{}", group.groupID).c_str(), "goldFont.fnt");
         if (m_view == GroupSummaryView::Grid) {
             groupNum->limitLabelWidth(itemSize.width - 5, .5f, .1f);
             itemContainer->addChildAtPosition(groupNum, Anchor::Top, ccp(0, -10));
@@ -400,7 +400,7 @@ void GroupSummaryPopup::loadPage(size_t page) {
             itemContainer->addChildAtPosition(groupNum, Anchor::Left, ccp(LIST_VIEW_NUM_SPACE / 2, 0));
         }
 
-        auto objCount = CCLabelBMFont::create(
+        auto objCount = geode::Label::create(
             fmt::format("{} objs", group.targets ? group.targets->count() : 0).c_str(),
             "bigFont.fnt"
         );
