@@ -47,10 +47,10 @@ bool SupportersPopup::init() {
     m_loadingCircle = LoadingSpinner::create(45);
     m_mainLayer->addChildAtPosition(m_loadingCircle, Anchor::Center);
     
-    m_errorLabel = CCLabelBMFont::create("", "bigFont.fnt");
+    m_errorLabel = geode::Label::create("", "bigFont.fnt");
     m_mainLayer->addChildAtPosition(m_errorLabel, Anchor::Center);
 
-    m_pageLabel = CCLabelBMFont::create("", "bigFont.fnt");
+    m_pageLabel = geode::Label::create("", "bigFont.fnt");
     m_pageLabel->setAnchorPoint({ 1, .5f });
     m_pageLabel->setScale(.35f);
     m_mainLayer->addChildAtPosition(m_pageLabel, Anchor::TopRight, ccp(-20, -20));
@@ -114,7 +114,7 @@ void SupportersPopup::onLoadPage(Result<Supporters> result) {
             cube->setScale(.7f);
             supporterCell->addChildAtPosition(cube, Anchor::Left, ccp(supporterCell->getContentHeight() / 2, 0));
 
-            auto name = CCLabelBMFont::create(supporter.info.username.c_str(), "bigFont.fnt");
+            auto name = geode::Label::create(supporter.info.username.c_str(), "bigFont.fnt");
             name->limitLabelWidth(supporterCell->getContentWidth() - supporterCell->getContentHeight() - 5, .5f, .1f);
             name->setAnchorPoint({ 0, .5f });
             name->setColor(getSupporterColor(supporter.supportedAmount));
@@ -147,7 +147,7 @@ void SupportersPopup::onLoadMySupport(Result<MySupport> result) {
         showMeToggle->toggle(result.unwrap().showingPublicly);
         m_mySupportMenu->addChild(showMeToggle);
 
-        auto showMeLabel = CCLabelBMFont::create("Show Me Publicly in This List", "bigFont.fnt");
+        auto showMeLabel = geode::Label::create("Show Me Publicly in This List", "bigFont.fnt");
         showMeLabel->setLayoutOptions(
             AxisLayoutOptions::create()
                 ->setScalePriority(1)
@@ -157,7 +157,7 @@ void SupportersPopup::onLoadMySupport(Result<MySupport> result) {
     }
     else {
         log::error("Failed to fetch user info: {}", result.unwrapErr());
-        auto errorLabel = CCLabelBMFont::create("Failed to Fetch User Info", "bigFont.fnt");
+        auto errorLabel = geode::Label::create("Failed to Fetch User Info", "bigFont.fnt");
         errorLabel->setColor(ccc3(255, 55, 0));
         errorLabel->setLayoutOptions(
             AxisLayoutOptions::create()
