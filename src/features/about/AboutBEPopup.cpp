@@ -17,7 +17,7 @@ struct Dev {
         node->setAnchorPoint({ .5f, .5f });
 
         auto label = geode::Label::create(name, "bigFont.fnt");
-        label->limitLabelWidth(node->getContentSize().width, .5f, .1f);
+        label->setLimitLabelWidth(node->getContentSize().width, .5f, .1f);
         node->addChildAtPosition(label, Anchor::Top, ccp(0, big ? -15 : -5));
 
         auto menu = CCMenu::create();

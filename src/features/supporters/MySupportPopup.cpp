@@ -57,7 +57,7 @@ protected:
             keyBG->setContentSize(ccp(250, 30) * 2);
 
             auto keyLabel = geode::Label::create(key.c_str(), "bigFont.fnt");
-            keyLabel->limitLabelWidth(keyBG->getContentWidth() - 10, 1.f, .1f);
+            keylabel->setLimitLabelWidth(keyBG->getContentWidth() - 10, 1.f, .1f);
             keyBG->addChildAtPosition(keyLabel, Anchor::Center);
 
             m_mainLayer->addChildAtPosition(keyBG, Anchor::Center, ccp(0, 15));
@@ -175,7 +175,7 @@ bool MySupportPopup::init() {
     showMeMenu->addChildAtPosition(m_showMeToggleLoading, Anchor::Left, ccp(showMeMenu->getContentHeight() / 2, 0));
 
     auto showMeLabel = geode::Label::create("Show Support Publicly", "bigFont.fnt");
-    showMeLabel->limitLabelWidth(showMeMenu->getContentWidth() - showMeMenu->getContentHeight() - 5, .5f, .1f);
+    showMelabel->setLimitLabelWidth(showMeMenu->getContentWidth() - showMeMenu->getContentHeight() - 5, .5f, .1f);
     showMeMenu->addChildAtPosition(showMeLabel, Anchor::Left, ccp(showMeMenu->getContentHeight(), 0), ccp(0, .5f));
 
     row->addChild(showMeMenu);

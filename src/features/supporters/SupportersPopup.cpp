@@ -134,7 +134,7 @@ void SupportersPopup::onLoadPage(Result<Supporters> result) {
     }
     else {
         m_errorLabel->setString(std::move(result).unwrapErr().c_str());
-        m_errorLabel->limitLabelWidth(m_size.width - 50, .5f, .1f);
+        m_errorlabel->setLimitLabelWidth(m_size.width - 50, .5f, .1f);
         m_errorLabel->setVisible(true);
     }
 }

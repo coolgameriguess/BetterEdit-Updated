@@ -181,7 +181,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
                 shortTextForColorIdx(channel).c_str(),
                 "bigFont.fnt"
             );
-            label->limitLabelWidth(25.f, .4f, .2f);
+            label->setLimitLabelWidth(25.f, .4f, .2f);
             label->setPosition(spr->getContentSize() / 2);
             label->setID("id-label");
             spr->addChild(label);
