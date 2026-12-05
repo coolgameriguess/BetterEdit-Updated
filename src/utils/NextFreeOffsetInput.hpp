@@ -39,7 +39,7 @@ protected:
         this->setAnchorPoint({ .5f, .5f });
         this->setContentSize({ 40, 30 });
 
-        auto label = CCLabelBMFont::create("Offset", "goldFont.fnt");
+        auto label = geode::Label::create("Offset", "goldFont.fnt");
         label->setScale(.35f);
         this->addChildAtPosition(label, Anchor::Top, ccp(0, -5));
         
