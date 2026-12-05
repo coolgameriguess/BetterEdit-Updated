@@ -90,7 +90,7 @@ LevelEditorLayer* be::createViewOnlyEditor(GJGameLevel* level, std::function<CCL
     auto editor = LevelEditorLayer::create(level, false);
     editor->setUserObject("view-only-mode"_spr, ViewOnlyModeData::create(returnTo));
 
-    auto viewOnlyLabel = CCLabelBMFont::create("View-Only Mode", "bigFont.fnt");
+    auto viewOnlyLabel = geode::Label::create("View-Only Mode", "bigFont.fnt");
     viewOnlyLabel->setOpacity(90);
     viewOnlyLabel->setScale(.5f);
     editor->addChildAtPosition(viewOnlyLabel, Anchor::Top, ccp(0, -80), false);

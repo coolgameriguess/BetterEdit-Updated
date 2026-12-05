@@ -44,7 +44,7 @@ protected:
 
             auto key = std::move(result).unwrap().key;
 
-            auto useInfoLabel = CCLabelBMFont::create(
+            auto useInfoLabel = geode::Label::create(
                 "Enter this code on the other device:", "bigFont.fnt"
             );
             useInfoLabel->setColor({ 0, 255, 55 });
@@ -56,7 +56,7 @@ protected:
             keyBG->setScale(.5f);
             keyBG->setContentSize(ccp(250, 30) * 2);
 
-            auto keyLabel = CCLabelBMFont::create(key.c_str(), "bigFont.fnt");
+            auto keyLabel = geode::Label::create(key.c_str(), "bigFont.fnt");
             keyLabel->limitLabelWidth(keyBG->getContentWidth() - 10, 1.f, .1f);
             keyBG->addChildAtPosition(keyLabel, Anchor::Center);
 
@@ -76,7 +76,7 @@ protected:
             );
             m_buttonMenu->addChildAtPosition(copyBtn, Anchor::Center, ccp(0, -15));
 
-            auto useInfo2Label = CCLabelBMFont::create(
+            auto useInfo2Label = geode::Label::create(
                 "You can see this code again later!",
                 "bigFont.fnt"
             );
@@ -85,7 +85,7 @@ protected:
             useInfo2Label->setScale(.35f);
             m_mainLayer->addChildAtPosition(useInfo2Label, Anchor::Center, ccp(0, -40));
 
-            auto useInfo3Label = CCLabelBMFont::create(
+            auto useInfo3Label = geode::Label::create(
                 "You need to be logged in on the same account on the other \n"
                 "device. If you have an alt account, contact HJfod!",
                 "bigFont.fnt"
@@ -149,7 +149,7 @@ bool MySupportPopup::init() {
     m_playerIcon->setScale(.5f);
     m_playerInfo->addChildAtPosition(m_playerIcon, Anchor::Left, ccp(m_playerInfo->getContentHeight() / 2, 0));
 
-    m_playerName = CCLabelBMFont::create("", "bigFont.fnt");
+    m_playerName = geode::Label::create("", "bigFont.fnt");
     m_playerInfo->addChildAtPosition(m_playerName, Anchor::Left, ccp(m_playerInfo->getContentHeight(), 0), ccp(0, .5f));
 
     m_playerInfoLoading = LoadingSpinner::create(20);
@@ -174,7 +174,7 @@ bool MySupportPopup::init() {
     m_showMeToggleLoading = LoadingSpinner::create(20);
     showMeMenu->addChildAtPosition(m_showMeToggleLoading, Anchor::Left, ccp(showMeMenu->getContentHeight() / 2, 0));
 
-    auto showMeLabel = CCLabelBMFont::create("Show Support Publicly", "bigFont.fnt");
+    auto showMeLabel = geode::Label::create("Show Support Publicly", "bigFont.fnt");
     showMeLabel->limitLabelWidth(showMeMenu->getContentWidth() - showMeMenu->getContentHeight() - 5, .5f, .1f);
     showMeMenu->addChildAtPosition(showMeLabel, Anchor::Left, ccp(showMeMenu->getContentHeight(), 0), ccp(0, .5f));
 
@@ -183,7 +183,7 @@ bool MySupportPopup::init() {
     row->setLayout(RowLayout::create());
     m_mainLayer->addChildAtPosition(row, Anchor::Center, ccp(0, 80));
 
-    m_supporterSince = CCLabelBMFont::create("", "goldFont.fnt");
+    m_supporterSince = geode::Label::create("", "goldFont.fnt");
     m_supporterSince->setScale(.5f);
     m_mainLayer->addChildAtPosition(m_supporterSince, Anchor::Center, ccp(0, 50));
 
@@ -195,7 +195,7 @@ bool MySupportPopup::init() {
     devicesContainer->setContentSize({ m_playerInfo->getContentWidth() + 5 + showMeMenu->getContentWidth(), 120 });
     devicesContainer->setAnchorPoint({ .5f, .5f });
 
-    auto devicesTitle = CCLabelBMFont::create("Devices", "bigFont.fnt");
+    auto devicesTitle = geode::Label::create("Devices", "bigFont.fnt");
     devicesTitle->setScale(.4f);
     devicesContainer->addChildAtPosition(devicesTitle, Anchor::TopLeft, ccp(0, 10), ccp(0, .5f));
 
@@ -229,7 +229,7 @@ bool MySupportPopup::init() {
     
     m_mainLayer->addChildAtPosition(devicesContainer, Anchor::Center, ccp(0, -40));
 
-    m_errorLabel = CCLabelBMFont::create("", "bigFont.fnt");
+    m_errorLabel = geode::Label::create("", "bigFont.fnt");
     m_errorLabel->setColor(ccc3(255, 55, 0));
     m_errorLabel->setScale(.5f);
     m_mainLayer->addChildAtPosition(m_errorLabel, Anchor::Bottom, ccp(0, 20));
@@ -339,14 +339,14 @@ void MySupportPopup::onLoadData(Result<pro::server::MySupport> result) {
 
         offset += 20;
 
-        auto platform = CCLabelBMFont::create(
+        auto platform = geode::Label::create(
             PlatformID::toString(device.devicePlatform.m_value).data(),
             "goldFont.fnt"
         );
         platform->setScale(.35f);
         node->addChildAtPosition(platform, Anchor::Left, ccp(offset, 5), ccp(0, .5f));
 
-        auto date = CCLabelBMFont::create(
+        auto date = geode::Label::create(
             fmt::format("Activated on {:%d/%m/%Y}", device.activatedOn).c_str(),
             "bigFont.fnt"
         );
@@ -356,7 +356,7 @@ void MySupportPopup::onLoadData(Result<pro::server::MySupport> result) {
         offset += 50;
 
         if (getDeviceSalt() == device.deviceID) {
-            auto thisDeviceLabel = CCLabelBMFont::create("(This device)", "bigFont.fnt");
+            auto thisDeviceLabel = geode::Label::create("(This device)", "bigFont.fnt");
             thisDeviceLabel->setColor({ 0, 255, 155 });
             thisDeviceLabel->setScale(.3f);
             node->addChildAtPosition(thisDeviceLabel, Anchor::Left, ccp(offset, 5), ccp(0, .5f));
@@ -542,7 +542,7 @@ class $modify(EditorPauseLayer) {
 void pro::addAboutPopupStuff(AboutBEPopup* popup) {
     if (!HAS_PRO()) return;
 
-    auto label = CCLabelBMFont::create("Thank You for Supporting BetterEdit <3", "bigFont.fnt");
+    auto label = geode::Label::create("Thank You for Supporting BetterEdit <3", "bigFont.fnt");
     label->setColor({ 55, 255, 255 });
     label->setScale(.35f);
     popup->m_mainLayer->addChildAtPosition(label, Anchor::Center, ccp(0, -90));

@@ -28,10 +28,10 @@ bool ScriptNode::init(RunScriptPopup* popup, std::shared_ptr<JsScript> script, f
     m_bg->setContentSize(m_obContentSize - ccp(3, 3));
     this->addChildAtPosition(m_bg, Anchor::Center);
 
-    auto title = CCLabelBMFont::create("", "bigFont.fnt");
+    auto title = geode::Label::create("", "bigFont.fnt");
     this->addChildAtPosition(title, Anchor::Left, ccp(5, 7), ccp(0, .5f));
 
-    auto creator = CCLabelBMFont::create("", "goldFont.fnt");
+    auto creator = geode::Label::create("", "goldFont.fnt");
     this->addChildAtPosition(creator, Anchor::Left, ccp(5, -7), ccp(0, .5f));
 
     auto menu = CCMenu::create();
@@ -60,7 +60,7 @@ bool ScriptNode::init(RunScriptPopup* popup, std::shared_ptr<JsScript> script, f
     menu->setLayout(RowLayout::create()->setAxisReverse(true)->setAxisAlignment(AxisAlignment::End));
     this->addChildAtPosition(menu, Anchor::Right, ccp(-10, 0), ccp(1, .5f));
 
-    m_logsLabel = CCLabelBMFont::create("0 Logs", "chatFont.fnt");
+    m_logsLabel = geode::Label::create("0 Logs", "chatFont.fnt");
     m_logsLabel->setScale(.25f);
     m_logsLabel->setColor(ccBLACK);
     this->addChildAtPosition(m_logsLabel, Anchor::Bottom, ccp(0, 5));
@@ -221,7 +221,7 @@ void RunScriptPopup::updateLogs() {
     m_logsList->m_contentLayer->removeAllChildren();
     auto selected = s_selected.lock();
     if (!selected) {
-        auto label = CCLabelBMFont::create("Select a script to run", "bigFont.fnt");
+        auto label = geode::Label::create("Select a script to run", "bigFont.fnt");
         label->setLayoutOptions(AxisLayoutOptions::create()->setScaleLimits(.1f, .5f));
         m_logsList->m_contentLayer->addChild(label);
     }

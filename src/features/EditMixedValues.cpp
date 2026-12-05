@@ -85,7 +85,7 @@ protected:
         this->setAnchorPoint(ccp(.5f, .5f));
 
         if (title) {
-            m_title = CCLabelBMFont::create(title, "goldFont.fnt");
+            m_title = geode::Label::create(title, "goldFont.fnt");
             m_title->setScale(.65f);
             this->addChildAtPosition(m_title, Anchor::Top, ccp(0, -10));
         }
@@ -412,7 +412,7 @@ class $modify(SetGroupIDLayer) {
 //         if (!SetupRotateCommandPopup::init(obj, objs))
 //             return false;
         
-//         auto test = CCLabelBMFont::create("balls", "bigFont.fnt");
+//         auto test = geode::Label::create("balls", "bigFont.fnt");
 //         m_mainLayer->addChildAtPosition(test, Anchor::Center, ccp(0, 0), false);
 
 //         this->getGroupContainer(0x2329)->addObject(test);

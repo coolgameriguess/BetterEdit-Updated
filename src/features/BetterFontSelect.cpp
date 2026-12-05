@@ -108,7 +108,7 @@ class $modify(BetterSelectFontLayer, SelectFontLayer) {
                 fntFile << ".fnt";
             }
 
-            auto font = CCLabelBMFont::create(fntName.str().c_str(), fntFile.str().c_str());
+            auto font = geode::Label::create(fntName.str().c_str(), fntFile.str().c_str());
             font->setAnchorPoint(ccp(0, 0.5f));
             font->setScale(0.65f);
             font->setPosition(ccp(2, 15));

@@ -34,7 +34,7 @@ bool BackupListPopup::init(GJGameLevel* level) {
     auto scrollbar = Scrollbar::create(m_scrollLayer);
     m_mainLayer->addChildAtPosition(scrollbar, Anchor::Center, ccp(m_scrollLayer->getContentWidth() / 2 + 15, 0));
 
-    m_statusLabel = CCLabelBMFont::create("", "bigFont.fnt");
+    m_statusLabel = geode::Label::create("", "bigFont.fnt");
     m_statusLabel->setScale(.5f);
     m_statusLabel->setOpacity(205);
     m_mainLayer->addChildAtPosition(m_statusLabel, Anchor::Center);

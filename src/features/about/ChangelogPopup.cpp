@@ -67,7 +67,7 @@ bool ChangelogPopup::init(std::optional<VersionInfo> const& since) {
         auto toggleMenu = CCMenu::create();
         toggleMenu->setContentWidth(230);
 
-        auto toggleLabel = CCLabelBMFont::create("Show Changelog on Startup", "bigFont.fnt");
+        auto toggleLabel = geode::Label::create("Show Changelog on Startup", "bigFont.fnt");
         toggleLabel->setScale(.4f);
         toggleMenu->addChildAtPosition(toggleLabel, Anchor::Left, ccp(25, 0), ccp(0, .5f));
         

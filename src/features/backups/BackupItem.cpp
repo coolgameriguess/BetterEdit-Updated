@@ -20,12 +20,12 @@ bool BackupItem::init(BackupPtr backup) {
     bg->setContentSize(m_obContentSize / bg->getScale());
     this->addChildAtPosition(bg, Anchor::Center);
 
-    auto title = CCLabelBMFont::create(backup->getLevel()->m_levelName.c_str(), "bigFont.fnt");
+    auto title = geode::Label::create(backup->getLevel()->m_levelName.c_str(), "bigFont.fnt");
     title->setAnchorPoint({ 0, .5f });
     title->setScale(.5f);
     this->addChildAtPosition(title, Anchor::Left, ccp(5, 7));
 
-    auto time = CCLabelBMFont::create(fmt::format("{:%Y/%m/%d at %H:%M}", backup->getCreateTime()).c_str(), "goldFont.fnt");
+    auto time = geode::Label::create(fmt::format("{:%Y/%m/%d at %H:%M}", backup->getCreateTime()).c_str(), "goldFont.fnt");
     time->setAnchorPoint({ 0, .5f });
     time->setScale(.4f);
     this->addChildAtPosition(time, Anchor::Left, ccp(5, -7));

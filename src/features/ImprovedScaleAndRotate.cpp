@@ -108,7 +108,7 @@ static CCPoint pointOnCircle(float degrees, float radius) {
 }
 
 static void labelLockSpr(CCNode* spr, const char* text) {
-    auto labelOff = CCLabelBMFont::create(text, "bigFont.fnt");
+    auto labelOff = geode::Label::create(text, "bigFont.fnt");
     labelOff->setScale(.2f);
     spr->addChildAtPosition(labelOff, Anchor::Bottom);
 }

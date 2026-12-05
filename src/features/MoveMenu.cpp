@@ -41,7 +41,7 @@ protected:
         this->addChildAtPosition(right, Anchor::Right,  ccp(-10, 0));
 
         if (!name.empty()) {
-            auto label = CCLabelBMFont::create(name.c_str(), "bigFont.fnt");
+            auto label = geode::Label::create(name.c_str(), "bigFont.fnt");
             label->setScale(.25f);
             this->addChildAtPosition(label, Anchor::Top, ccp(0, 10));
         }

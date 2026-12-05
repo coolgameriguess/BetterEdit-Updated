@@ -177,7 +177,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
             selection->setVisible(false);
             spr->addChild(selection);
 
-            auto label = CCLabelBMFont::create(
+            auto label = geode::Label::create(
                 shortTextForColorIdx(channel).c_str(),
                 "bigFont.fnt"
             );
@@ -531,7 +531,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
         }
         specialsMenu->updateLayout();
 
-        auto specialTitle = CCLabelBMFont::create("Special", "bigFont.fnt");
+        auto specialTitle = geode::Label::create("Special", "bigFont.fnt");
         specialTitle->setID("special-channels-title"_spr);
         specialTitle->setScale(.35f);
         specialTitle->setPosition(
@@ -568,7 +568,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
         );
         pageMenu->setContentSize({ 150, 20 });
 
-        auto pageTitle = CCLabelBMFont::create("Page 1/X", "bigFont.fnt");
+        auto pageTitle = geode::Label::create("Page 1/X", "bigFont.fnt");
         pageTitle->setID("current-page");
         pageTitle->setScale(.35f);
         pageTitle->setPosition(70.f, 10.f);
@@ -646,7 +646,7 @@ class $modify(NewColorSelect, CustomizeObjectLayer) {
         }
         recentMenu->updateLayout();
 
-        auto recentTitle = CCLabelBMFont::create("Recent", "bigFont.fnt");
+        auto recentTitle = geode::Label::create("Recent", "bigFont.fnt");
         recentTitle->setID("recent-channels-title"_spr);
         recentTitle->setScale(.35f);
         recentTitle->setPosition(

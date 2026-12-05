@@ -16,7 +16,7 @@ struct Dev {
         node->setContentSize({ links.size() * 25.f + 25, 50 });
         node->setAnchorPoint({ .5f, .5f });
 
-        auto label = CCLabelBMFont::create(name, "bigFont.fnt");
+        auto label = geode::Label::create(name, "bigFont.fnt");
         label->limitLabelWidth(node->getContentSize().width, .5f, .1f);
         node->addChildAtPosition(label, Anchor::Top, ccp(0, big ? -15 : -5));
 
@@ -53,7 +53,7 @@ bool AboutBEPopup::init() {
 
     // main dev
 
-    auto developedBy = CCLabelBMFont::create("Developed by", "goldFont.fnt");
+    auto developedBy = geode::Label::create("Developed by", "goldFont.fnt");
     developedBy->setScale(.7f);
     m_mainLayer->addChildAtPosition(developedBy, Anchor::Center, ccp(0, 90));
 
@@ -70,7 +70,7 @@ bool AboutBEPopup::init() {
 
     // other devs
 
-    auto credits = CCLabelBMFont::create("Contributors", "goldFont.fnt");
+    auto credits = geode::Label::create("Contributors", "goldFont.fnt");
     credits->setScale(.6f);
     m_mainLayer->addChildAtPosition(credits, Anchor::Center, ccp(0, 15));
 

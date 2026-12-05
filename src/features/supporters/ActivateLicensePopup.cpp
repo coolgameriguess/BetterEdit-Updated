@@ -93,7 +93,7 @@ bool ActivateLicensePopup::init() {
 
     this->setTitle("Activate Supporter");
 
-    auto activateTitle = CCLabelBMFont::create("Enter Your Activation Key", "goldFont.fnt");
+    auto activateTitle = geode::Label::create("Enter Your Activation Key", "goldFont.fnt");
     activateTitle->setScale(.5f);
     m_mainLayer->addChildAtPosition(activateTitle, Anchor::Center, ccp(0, 50));
 
@@ -103,7 +103,7 @@ bool ActivateLicensePopup::init() {
     for (size_t i = 0; i < 5u; i += 1) {
         if (i > 0) {
             auto dashOffsetContainer = CCNode::create();
-            auto dash = CCLabelBMFont::create("-", "bigFont.fnt");
+            auto dash = geode::Label::create("-", "bigFont.fnt");
             dashOffsetContainer->setContentSize(dash->getContentSize());
             dashOffsetContainer->addChildAtPosition(dash, Anchor::Center, ccp(0, 3));
             inputs->addChild(dashOffsetContainer);
@@ -127,7 +127,7 @@ bool ActivateLicensePopup::init() {
     inputs->setLayout(RowLayout::create());
     m_mainLayer->addChildAtPosition(inputs, Anchor::Center, ccp(0, 20));
 
-    m_keyErrorLabel = CCLabelBMFont::create("", "bigFont.fnt");
+    m_keyErrorLabel = geode::Label::create("", "bigFont.fnt");
     m_keyErrorLabel->setColor(ccc3(255, 55, 0));
     m_keyErrorLabel->setScale(.4f);
     m_mainLayer->addChildAtPosition(m_keyErrorLabel, Anchor::Center, ccp(0, 0));
