@@ -283,7 +283,7 @@ class $modify(SnappableScaleControl, GJScaleControl) {
     }
 
     $override
-    void loadValues(GameObject* obj, CCArray* objs, gd::unordered_map<int, GameObjectEditorState>& states) {
+    void loadValues(GameObject* obj, CCArray* objs, std::unordered_map<int, GameObjectEditorState>& states) {
         GJScaleControl::loadValues(obj, objs, states);
 
         this->updateInput(this->getInputX());

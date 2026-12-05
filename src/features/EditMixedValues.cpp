@@ -392,7 +392,7 @@ class $modify(SetGroupIDLayer) {
 // class $modify(SetupTriggerPopup) {
 //     $override
 //     void createValueControlAdvanced(
-//         int property, gd::string title, CCPoint position, float scale,
+//         int property, std::string title, CCPoint position, float scale,
 //         bool disableSlider, InputValueType type, int charCountLimit, bool enableArrows,
 //         float minValue, float maxValue,
 //         int page, int group,
