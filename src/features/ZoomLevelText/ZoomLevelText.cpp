@@ -30,7 +30,7 @@ class $modify(EditorUI) {
         
         auto winSize = CCDirector::sharedDirector()->getWinSize();
 
-        auto zoomLabel = CCLabelBMFont::create("", "bigFont.fnt");
+        auto zoomLabel = geode::Label::create("", "bigFont.fnt");
         zoomLabel->setScale(.5f);
         zoomLabel->setPosition(winSize.width / 2, winSize.height - 60.f);
         zoomLabel->setID("zoom-text"_spr);
