@@ -9,7 +9,7 @@
 
 // todo: list backups associated with deleted / lost levels
 
-std::filesystem::path getBackupsDir(GJGameLevel* level) {
+asp::fs::Path getBackupsDir(GJGameLevel* level) {
     return dirs::getSaveDir() / "betteredit-level-backups" / std::to_string(EditorIDs::getID(level));
 }
 
@@ -66,10 +66,9 @@ Result<> Backup::restoreThis() {
     return Ok();
 }
 Result<> Backup::deleteThis() {
-    std::error_code ec;
-    std::filesystem::remove_all(m_directory, ec);
-    if (ec) {
-        return Err("Unable to delete backup directory: {} (code {})", ec.message(), ec.value());
+    auto ec = asp::fs::removeDirAll(dir);
+    if (!ec) {
+        return Err("Unable to delete backup directory: {}" result.unwrapErr());
     }
     return Ok();
 }
@@ -85,7 +84,7 @@ Result<> Backup::preserveAutomated() {
     return Ok();
 }
 
-Result<std::shared_ptr<Backup>> Backup::load(std::filesystem::path const& dir, GJGameLevel* forLevel) {
+Result<std::shared_ptr<Backup>> Backup::load(asp::fs::Path  const& dir, GJGameLevel* forLevel) {
     GEODE_UNWRAP_INTO(auto level, gmd::importGmdAsLevel(dir / "level.gmd").mapErr([](auto error) {
         return fmt::format("Unable to read level file: {}", error);
     }));
@@ -102,7 +101,7 @@ Result<std::shared_ptr<Backup>> Backup::load(std::filesystem::path const& dir, G
 std::vector<std::shared_ptr<Backup>> Backup::load(GJGameLevel* level) {
     std::vector<std::shared_ptr<Backup>> res;
     for (auto folder : file::readDirectory(getBackupsDir(level)).unwrapOrDefault()) {
-        if (!std::filesystem::is_directory(folder)) {
+        if (!asp::fs::isDir(folder).unwrapOr(false)) {
             continue;
         }
         auto b = Backup::load(folder, level);
@@ -127,7 +126,7 @@ Result<> Backup::create(GJGameLevel* level, bool automated) {
     auto time = Clock::now();
 
     auto dir = getBackupsDir(level) / fmt::format("{:%Y-%m-%d_%H-%M}", time);
-    if (std::filesystem::exists(dir)) {
+    if (dir.exists()) {
         return Err("Level was already backed up less than a minute ago");
     }
 
@@ -152,7 +151,7 @@ Result<> Backup::create(GJGameLevel* level, bool automated) {
 Result<> Backup::cleanAutomated(GJGameLevel* level) {
     std::vector<std::shared_ptr<Backup>> automated;
     for (auto folder : file::readDirectory(getBackupsDir(level)).unwrapOrDefault()) {
-        if (!std::filesystem::is_directory(folder)) {
+        if (!asp::fs::isDir(folder).unwrapOr(false)) {
             continue;
         }
         auto b = Backup::load(folder, level);
